@@ -25,6 +25,8 @@ collection, consumables, an inventory or Espers on their own.
 4. Choose the file. The site works out by itself what it contains and lists what it found.
 5. Start the import and wait until it reports that it is complete.
 
+Do you make a tool that exports FFBE data? See [[Save file format]].
+
 ## Things to know
 
 - **The import replaces your data.** After it, your collection on the site is the one of the file, not a

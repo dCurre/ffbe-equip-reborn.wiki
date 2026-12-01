@@ -9,6 +9,7 @@ These pages explain the parts that are not obvious from the site itself:
 - [[Export and import data]]: how your collection gets into the site.
 - [[Using the builder]]: from picking a unit to getting a build, and what each option changes.
 - [[Google login and your data]]: what is saved, where, and how to remove it.
+- [[Save file format]]: for developers, how to write a file the site can import.
 
 Bugs and ideas go to the [issues](https://github.com/dCurre/ffbe-equip-reborn/issues), or through the
 Contribute page of the site.

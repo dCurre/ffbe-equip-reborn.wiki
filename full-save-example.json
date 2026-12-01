@@ -1,0 +1,191 @@
+{
+  "source": { "name": "MyProject", "version": "1.0" },
+  "version": 2,
+  "meta": {
+    "slot": "main",
+    "created_utc": "2026-01-01T00:00:00Z",
+    "client_build": "ver.9.0.0",
+    "overlay": [],
+    "note": "",
+    "offline_started": true
+  },
+  "identity": { "user_id": "", "handle_name": "" },
+  "rank": {
+    "level": 100,
+    "exp": 0,
+    "nrg": 100,
+    "nrg_regen_anchor_utc": "2026-01-01T00:00:00Z",
+    "last_up": {
+      "before_level": 99,
+      "before_exp": 0,
+      "before_nrg": 0,
+      "to_level": 100,
+      "to_exp": 0,
+      "to_nrg": 100,
+      "at": "2026-01-01T00:00:00Z"
+    }
+  },
+  "currencies": { "lapis_free": 1000, "lapis_paid": 0, "gil": 50000, "friend_point": 0 },
+  "profile": {
+    "serial_login_count": 1,
+    "player_emblem_id": 0,
+    "message": "",
+    "decorate_home_vc_id": "",
+    "gift_id": 0,
+    "owned_emblems": []
+  },
+  "orbs": {
+    "clsm": { "point": 0, "anchor_utc": "2026-01-01T00:00:00Z" },
+    "event": { "point": 0, "anchor_utc": "2026-01-01T00:00:00Z" },
+    "equip_grow": { "point": 0, "anchor_utc": "2026-01-01T00:00:00Z" },
+    "tfa": { "point": 0, "anchor_utc": "2026-01-01T00:00:00Z" }
+  },
+  "counts": { "unit": 0, "storage": 0, "friend": 0, "equip_item": 0, "item": 0, "materia": 0, "material_item": 0 },
+  "capacity_add": {
+    "unit": 0,
+    "storage": 0,
+    "friend": 0,
+    "equip_item": 0,
+    "item": 0,
+    "materia": 0,
+    "material_item": 0,
+    "vision_card": 0
+  },
+  "login_bonus": { "month": "2026-01", "day": 1, "last_advance": "2026-01-01", "issued_rewards": { "2026-01": 1 } },
+  "catchup": {
+    "total_login_days": 1,
+    "last_advance": "2026-01-01",
+    "serial_days": 1,
+    "ladder_bit": 0,
+    "ladder_tier": 0,
+    "campaign_id": "",
+    "campaign_day": 0,
+    "welcome_done": false,
+    "granted": []
+  },
+  "anniversary": { "last_issued": "", "issued_total": 0 },
+  "roster": [
+    {
+      "master_id": "100000102",
+      "level": 2,
+      "affinity_points": [ "", "" ],
+      "favourite": 0,
+      "instance_id": "1000000000001",
+      "exp": 0,
+      "total_exp": 13,
+      "lb_level": 1,
+      "lb_exp": 0,
+      "equipment": { "1": "302000100", "2": "0", "3": "404000200", "4": "0", "5": "0", "6": "0" },
+      "materia": [ "504010010", "0", "0", "0" ],
+      "vision_card": "0-2000000000001"
+    },
+    {
+      "master_id": "800000105",
+      "level": 80,
+      "affinity_points": [ "1000", "" ],
+      "favourite": 1,
+      "instance_id": "1000000000002"
+    },
+    {
+      "master_id": "100005807",
+      "level": 100,
+      "affinity_points": [ "1000", "500" ],
+      "favourite": 0,
+      "instance_id": "1000000000003"
+    },
+    {
+      "master_id": "100005905",
+      "level": 80,
+      "affinity_points": [ 250, 0 ],
+      "favourite": 0,
+      "instance_id": "1000000000004"
+    },
+    {
+      "master_id": "100005917",
+      "level": 120,
+      "nv_ex_level": 2,
+      "affinity_points": [ "1000", "1000" ],
+      "favourite": 0,
+      "instance_id": "1000000000005"
+    },
+    {
+      "master_id": "342000307",
+      "level": 120,
+      "nv_ex_level": 0,
+      "affinity_points": [ "1000", "" ],
+      "instance_id": "1000000000006"
+    },
+    { "master_id": "342000327", "level": 130, "nv_ex_level": 3, "instance_id": "1000000000007" },
+    { "master_id": "891000001", "level": 120, "nv_ex_level": 1, "instance_id": "1000000000008" },
+    { "master_id": "904000103", "level": 1, "instance_id": "1000000000009" },
+    { "master_id": "401008507", "level": 100, "instance_id": "1000000000010" }
+  ],
+  "progress": {
+    "cleared_missions": [ "1110101", "1110201", "10970101" ],
+    "cleared_challenges": {
+      "1110101": [ "11101010", "11101011", "11101012", "11101013" ],
+      "1110201": [ "11102010", "11102013" ],
+      "10970101": [ "109701011", "109701014" ]
+    }
+  },
+  "beasts": [
+    {
+      "esper_id": "1",
+      "rarity": 3,
+      "level": 60,
+      "board": "e",
+      "exp": 0,
+      "cp": 0,
+      "reset_count": 0,
+      "board_unlocked": ""
+    },
+    {
+      "esper_id": "2",
+      "rarity": 1,
+      "level": 30,
+      "board": "",
+      "exp": 0,
+      "cp": 0,
+      "reset_count": 0,
+      "board_unlocked": ""
+    }
+  ],
+  "vision_cards": [
+    { "vc_id": "208000201", "level": 1, "user_vc_id": "2000000000001", "exp": 0, "total_exp": 0 },
+    { "vc_id": "210000501", "level": 10, "user_vc_id": "2000000000002", "exp": 0, "total_exp": 1500 },
+    { "vc_id": "210000501", "level": 3, "user_vc_id": "2000000000003", "exp": 0, "total_exp": 0 },
+    { "vc_id": "873100001", "level": 1, "user_vc_id": "2000000000004", "exp": 0, "total_exp": 0 }
+  ],
+  "inventory": {
+    "equipment": [
+      { "item_id": 302000100, "count": 2 },
+      { "item_id": 404000200, "count": 1 },
+      { "item_id": 870000001, "count": 1 },
+      { "item_id": 301002400, "count": 1 }
+    ],
+    "items": [
+      { "item_type": 20, "item_id": 250000010, "count": 142 },
+      { "item_type": 20, "item_id": 250000020, "count": 0 },
+      { "item_type": 22, "item_id": 504010010, "count": 3 },
+      { "item_type": 23, "item_id": 999999999, "count": 1 }
+    ]
+  },
+  "exvius_equipment_growth": {
+    "items": {
+      "1520000000": { "item_id": "1100000702", "abilities": [ { "id": "417030" }, { "id": "916041" }, { "id": "410415" } ] },
+      "1520000001": { "item_id": "302000100", "abilities": [ { "id": "410215" } ] },
+      "1520000002": { "item_id": "301001700", "abilities": [ { "id": "450950" }, { "id": "999999" } ] }
+    }
+  },
+  "party": {
+    "active_deck": 0,
+    "decks": [
+      {
+        "id": 0,
+        "name": "Team 1",
+        "members": [ { "member_type": 0, "disp_order": 0, "instance_id": "1000000000001" } ]
+      }
+    ]
+  },
+  "beast_decks": { "0": [ 1, 0, 0, 0, 0 ] }
+}
