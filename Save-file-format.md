@@ -127,7 +127,7 @@ One entry for **each copy** owned: three copies of a unit are three entries.
 |---|---|---|---|
 | `master_id` | string | yes | id of the unit **at the rarity of this copy** |
 | `level` | number | yes | needed to recognise the file; not stored |
-| `affinity_points` | array of 2: number, numeric string or `""` | no | TMR and STMR progress of the copy, 0 to 1000 (1000 = obtained). `""` = 0. Values are limited to 0–1000 |
+| `affinity_points` | array of 2: number, numeric string or `""`; or `null` | no | TMR and STMR progress of the copy, 0 to 1000 (1000 = obtained). `""` = 0. Values are limited to 0–1000. `null`: the unit has no TMR in your game, counted as complete |
 | `favourite` | `1` / `0` | no | favourite unit. One favourite copy is enough |
 | `nv_ex_level` | number | no (0) | EX level of an NV copy, limited to 0–3 |
 
@@ -159,6 +159,8 @@ Missing optional fields:
 - `affinity_points` **in no entry**: the TMR / STMR progress already on the site is kept (never more than the
   copies owned).
 - `affinity_points` **in some entries only**: the entries without it count as complete (1000 / 1000).
+- `affinity_points: null`: same as without it (complete). Use it for a unit that has no TMR in your game, so it is
+  not listed as still to farm and the file shows it is on purpose.
 - `favourite` **in no entry**: the favourites on the site are kept. If any entry has it (also `0`), the favourites
   of the file replace them.
 - TMR moogles recorded on the site are always kept.
@@ -256,8 +258,9 @@ The only field of this page that FFBE Offline does not write. Add it if your fil
 | `source.name` | string | name of your project |
 | `source.version` | string | version of your project or of its export |
 
-A file without `source` is considered a file of FFBE Offline. The ids must be those of the [catalogue](#ids) in
-every case.
+The import summary shows it ("Made by FFBE ReVision 2026-12-02"), so the user sees which file they chose. A file
+without `source`, or without a usable `name`, is considered a file of FFBE Offline. The ids must be those of the
+[catalogue](#ids) in every case.
 
 ### Units, equipment and teams
 
@@ -431,7 +434,7 @@ the same file without them.
       "affinity_points": [ "1000", "" ],
       "instance_id": "1000000000006"
     },
-    // Shiloh NV+, EX level 3. Without affinity_points the copy counts as complete
+    // Shiloh NV+, EX level 3. Without affinity_points (or with null) the copy counts as complete
     { "master_id": "342000327", "level": 130, "nv_ex_level": 3, "instance_id": "1000000000007" },
     // Rain -Revenge of the Lost Nation- NV+, EX level 1
     { "master_id": "891000001", "level": 120, "nv_ex_level": 1, "instance_id": "1000000000008" },
