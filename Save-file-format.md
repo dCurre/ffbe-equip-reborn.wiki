@@ -38,7 +38,7 @@ For developers of other FFBE projects: how to write a JSON file that the **Data 
      unknown.
 - The page shows what it found and what it ignores. Nothing is written until the user presses **Import**.
 - The user must be logged in with Google: the data is saved in their Google Drive.
-- An import **replaces** the data the file has, it never merges the two. What the file does not have stays.
+- An import **replaces** the data, it never merges the two. What a full save does not have is erased.
 - Keys the site does not know are ignored. [Optional fields](#optional-fields-not-read-yet) are ignored too, for now.
 
 ## Ids
@@ -96,25 +96,16 @@ Other public data, with their own ids:
 | Key | Needed | If it is missing from the file |
 |---|---|---|
 | `roster` | **yes**, not empty | the file is not a full save |
-| `inventory.equipment` | no | the equipment on the site is kept |
-| `inventory.items` | no | the materia and the consumables on the site are kept |
-| `vision_cards` | no | the vision cards on the site are kept |
-| `exvius_equipment_growth.items` | no | the enhanced copies on the site are kept |
-| `beasts` | no | the Espers on the site are kept |
-| `progress.cleared_missions` | no | the completed stages on the site are kept |
-| `progress.cleared_challenges` | no | the completed missions on the site are kept |
+| everything else | no | the site erases that data: a full save replaces all of it |
 
-> **Leave out what your project does not track.** A section that is not in the file stays as it is on the site. A
-> section that is there but empty (`[]`, `{}`) says that the user owns nothing of it:
->
-> - `inventory.equipment`, `inventory.items`, `vision_cards`, `exvius_equipment_growth.items`: empty erases that
->   part;
-> - `beasts`, `cleared_missions`, `cleared_challenges`: empty changes nothing.
+> **A full save replaces everything.** A section that is missing or empty (`[]`, `{}`) says that the user owns nothing
+> of it, and the site erases what it had. A unit without `affinity_points` has its TMR / STMR complete; one without
+> `favourite` is not a favourite.
 >
 > The units are always replaced by the ones of `roster`.
 
-The enhanced copies kept from the site are added to the copies of `inventory.equipment`, so that count must not
-include them.
+The enhanced copies of `exvius_equipment_growth` are added to the copies of `inventory.equipment`, so that count must
+not include them.
 
 Only `roster` is checked when the file is recognised. Respect the types below: a wrong type in another section
 can stop the import or lose entries.
@@ -156,14 +147,11 @@ of a unit has its own id. For example, Rain:
 
 Missing optional fields:
 
-- `affinity_points` **in no entry**: the TMR / STMR progress already on the site is kept (never more than the
-  copies owned).
-- `affinity_points` **in some entries only**: the entries without it count as complete (1000 / 1000).
+- `affinity_points` missing: the entry counts as complete (1000 / 1000).
 - `affinity_points: null`: same as without it (complete). Use it for a unit that has no TMR in your game, so it is
   not listed as still to farm and the file shows it is on purpose.
-- `favourite` **in no entry**: the favourites on the site are kept. If any entry has it (also `0`), the favourites
-  of the file replace them.
-- TMR moogles recorded on the site are always kept.
+- `favourite` missing: the unit is not a favourite.
+- TMR moogles recorded on the site are erased (the save does not have them).
 
 ### `inventory` and consumables
 
