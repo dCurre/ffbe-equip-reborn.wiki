@@ -258,7 +258,7 @@ The only field of this page that FFBE Offline does not write. Add it if your fil
 | `source.name` | string | name of your project |
 | `source.version` | string | version of your project or of its export |
 
-The import summary shows it ("Made by FFBE ReVision 2026-12-02"), so the user sees which file they chose. A file
+The import summary shows it ("Game: FFBE ReVision 2026-12-02"), so the user sees which file they chose. A file
 without `source`, or without a usable `name`, is considered a file of FFBE Offline. The ids must be those of the
 [catalogue](#ids) in every case.
 
