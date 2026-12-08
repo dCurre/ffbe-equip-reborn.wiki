@@ -9,7 +9,7 @@ For developers of other FFBE projects: how to write a JSON file that the **Data 
 - [Ids](#ids)
 - [Full save](#full-save): [roster](#roster), [inventory](#inventory-and-consumables),
   [vision cards](#vision_cards), [enhanced equipment](#exvius_equipment_growth), [Espers](#beasts),
-  [progress](#progress)
+  [progress](#progress), [Colosseum](#exvius_colosseum), [best scores](#best-scores)
 - [Optional fields (not read yet)](#optional-fields-not-read-yet)
 - [Complete example](#complete-example)
 - [List files](#list-files)
@@ -231,6 +231,36 @@ Of an objective id only the **last digit** is read: the position of the objectiv
 
 Both lists replace the ones on the site when they are not empty. Stage ids the site does not list do no harm.
 
+### `exvius_colosseum`
+
+```
+exvius_colosseum.rounds["<round id>"] = { boss_wins }
+```
+
+| Field | Type | Meaning |
+|---|---|---|
+| `rounds` | object: round id → object | the rounds you played |
+| `rounds[id].boss_wins` | number | times the boss of the round was beaten; **more than 0** marks the round as completed |
+
+The round id is `level * 10000 + rank * 100 + round`: level 1 Beginner, 2 Intermediate, 3 Advanced; rank 1 to 5 for
+D, C, B, A, S; round 1 to 5. So `10101` is Beginner D-1 and `30505` is Advanced S-5. The ids are those of the
+Colosseum tab of the Events page, which stores them with the cleared stages: the cleared stages of the site are
+`progress.cleared_missions` plus the Colosseum rounds beaten, and a full save replaces them together. Other fields of
+the rounds (`points`, `battles`, `wins`) are ignored.
+
+### Best scores
+
+The best score of a stage is shown in the Events page. Two sections are read; a stage without a score shows nothing.
+
+| Section | Read | Stage |
+|---|---|---|
+| `exvius_tfa.seasons["<season>"]` (Clash of Wills) | `mission` and `best_score`, both numbers or numeric strings | `mission` is the id of the stage |
+| `exvius_parade.seasons["<season>"].bests["<stage id>"]` (Dark Visions) | the score is in the field `7HSK9eBV` (name as written by FFBE Offline), a number or numeric string | the key of `bests` is the id of the stage |
+
+Only scores above 0 are kept. A season of `exvius_parade` lists the stages of the episode, so a stage you never played can
+hold the maximum score instead of 0: copy the field as the game wrote it. A full save without these sections erases the
+scores stored on the site.
+
 ## Optional fields (not read yet)
 
 The site **ignores** everything in this section today: it changes nothing in an import. The site may read some of it
@@ -445,6 +475,18 @@ the same file without them.
       "10970101": [ "109701011", "109701014" ]
     }
   },
+  // READ. Colosseum: Beginner D-1 beaten (boss_wins above 0), D-2 played but not completed
+  "exvius_colosseum": {
+    "rounds": { "10101": { "boss_wins": 1 }, "10102": { "boss_wins": 0 } }
+  },
+  // READ. Best score of a stage: a Clash of Wills season...
+  "exvius_tfa": {
+    "seasons": { "710401": { "mission": "71040101", "best_score": 50000 } }
+  },
+  // ...and a Dark Visions episode (the score is in the field "7HSK9eBV")
+  "exvius_parade": {
+    "seasons": { "955": { "bests": { "9550502": { "7HSK9eBV": "167400" } } } }
+  },
   // READ. Every Esper owned; board is a hexadecimal string, one bit per node
   "beasts": [
     // Siren 3★ level 60, first two nodes ("e" = bits 0, 1, 2; bit 0 is the center)
@@ -557,6 +599,8 @@ the same file without them.
 | `301001700` | one copy with its special enhancement (`450950`); the unknown skill `999999` is dropped |
 | Esper `1` | Siren 3★, level 60, two nodes (`e` = center and the first two nodes) |
 | Esper `2` | Ifrit 1★, level 30, no node |
+| `10101`, `10102` | Colosseum: Beginner D-1 completed, D-2 not (no boss win) |
+| `71040101`, `9550502` | best score 50,000 and 167,400 in the stage |
 | [optional fields](#optional-fields-not-read-yet) | ignored |
 | stages | 3 stages cleared; objectives 1–4 of `1110101`, 1 and 4 of `1110201`, 1 and 4 of `10970101` (counted from 1) |
 

@@ -128,6 +128,15 @@
       "10970101": [ "109701011", "109701014" ]
     }
   },
+  "exvius_colosseum": {
+    "rounds": { "10101": { "boss_wins": 1 }, "10102": { "boss_wins": 0 } }
+  },
+  "exvius_tfa": {
+    "seasons": { "710401": { "mission": "71040101", "best_score": 50000 } }
+  },
+  "exvius_parade": {
+    "seasons": { "955": { "bests": { "9550502": { "7HSK9eBV": "167400" } } } }
+  },
   "beasts": [
     {
       "esper_id": "1",
