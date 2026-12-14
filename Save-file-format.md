@@ -117,10 +117,13 @@ One entry for **each copy** owned: three copies of a unit are three entries.
 | Field | Type | Needed | Meaning |
 |---|---|---|---|
 | `master_id` | string | yes | id of the unit **at the rarity of this copy** |
-| `level` | number | yes | needed to recognise the file; not stored |
+| `level` | number | yes | level of the copy: the Builder uses it (7★ and NV copies under 101 count as 101) |
 | `affinity_points` | array of 2: number, numeric string or `""`; or `null` | no | TMR and STMR progress of the copy, 0 to 1000 (1000 = obtained). `""` = 0. Values are limited to 0–1000. `null`: the unit has no TMR in your game, counted as complete |
 | `favourite` | `1` / `0` | no | favourite unit. One favourite copy is enough |
 | `nv_ex_level` | number | no (0) | EX level of an NV copy, limited to 0–3 |
+| `limit_ex_level` | number | no (0) | over levels, 0–10 |
+| `lb_level` | number | no (maximum) | Limit Burst level |
+| `stat_pots` | array of 6 numbers | no (0) | pots used, **doors included**: HP, MP, ATK, DEF, MAG, SPR |
 
 **The unit id.** `master_id` is the `id` of a row of `units` in the [catalogue](#ids) with `fullSave`: every rarity
 of a unit has its own id. For example, Rain:
@@ -144,6 +147,14 @@ of a unit has its own id. For example, Rain:
 | STMR still to farm | 7★ and NV copies with STMR below 1000 |
 | EX level | `nv_ex_level` of each NV copy |
 | favourite | `favourite` |
+| level, EX level, over levels, LB level, pots of the strongest copy of each rarity | `level`, `nv_ex_level`, `limit_ex_level`, `lb_level`, `stat_pots` |
+
+The strongest copy is the one with the higher `level`, then EX level, over levels, pots and LB level. The Builder loads
+these values when "Only owned units" is checked.
+
+The skill enhancements of a copy are read from `exvius_sublimation.skills["<instance_id>"]`, an object
+`{ "<base skill id>": "<skill id it is at>" }` (`instance_id` is the one of the `roster` entry). A copy that is not
+listed, or a save without the section, has no enhancement.
 
 Missing optional fields:
 
@@ -286,7 +297,7 @@ without `source`, or without a usable `name`, is considered a file of FFBE Offli
 |---|---|---|
 | `roster[].instance_id` | string | unique key of the copy, used by the teams |
 | `roster[].exp`, `total_exp` | number | experience |
-| `roster[].lb_level`, `lb_exp` | number | Limit Burst level and experience |
+| `roster[].lb_exp` | number | Limit Burst experience |
 | `roster[].equipment` | object, slots `"1"` to `"6"` → item id (string, `"0"`: empty) | `1` weapon, `2` second hand, `3` head, `4` body, `5` and `6` accessories |
 | `roster[].materia` | array of materia ids (string, `"0"`: empty) | equipped materia |
 | `roster[].vision_card` | string: `"0-<user_vc_id>"`, or `""` | equipped vision card, one of `vision_cards` |
@@ -622,7 +633,7 @@ One entry per copy, up to 9999.
 | Field | Type | Needed | Meaning |
 |---|---|---|---|
 | `id` | string, 9–10 characters | yes | `id` of a `units` row of the [catalogue](#ids) with `listFile` |
-| `level` | number, 0–130 | yes | not stored |
+| `level` | number, 0–130 | yes | level of the copy, used by the Builder with "Only owned units" |
 | `tmr` | number, 0–1000 | yes | TMR progress |
 | `stmr` | number, 0–1000 | no (1000) | STMR progress, for 7★ and NV copies |
 | `exRank` | number | no (0) | EX level, limited to 0–3 |

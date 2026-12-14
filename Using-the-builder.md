@@ -27,6 +27,13 @@ stats and the damage of the goal.
   its name appears under Maximize. Tick it to see and build with the value it had before. Upgrades (+1, +2) and
   limit bursts are not covered.
 
+## Your units
+
+With **Only owned units** (login needed) the unit list shows your units, and a unit takes the level, over level,
+EX level, Limit Burst level, pots and skill enhancements of your strongest copy. They come from an import of your
+game data: a unit added by hand, or imported before 14 December 2026, starts at the maximum values until you
+import again. You can still change every value. A shared link keeps its own values.
+
 ## Which equipment is used
 
 In **Equipments** you choose where the items come from:
