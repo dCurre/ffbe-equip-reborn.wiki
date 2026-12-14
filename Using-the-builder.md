@@ -23,6 +23,9 @@ stats and the damage of the goal.
   negative ones would buff the enemy, and the page warns you.
 - **Custom goal**: a formula for builds the presets do not cover. Open it for the syntax. The arrow beside
   the text field has ready-made healing and expedition formulas.
+- **Use old values**: when the unit or its equipment has a skill or item that the game reworked, a checkbox with
+  its name appears under Maximize. Tick it to see and build with the value it had before. Upgrades (+1, +2) and
+  limit bursts are not covered.
 
 ## Which equipment is used
 
