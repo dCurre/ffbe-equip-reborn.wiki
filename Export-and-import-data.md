@@ -9,7 +9,7 @@ The site reads the **full save** of [FFBE Offline](https://github.com/Elvlin/exv
 that lets you play the game offline. From that one file it takes:
 
 - the **unit collection**: the units you own, with their TMR and STMR
-- the **consumables**: the items used to awaken units
+- the **consumables**: the items that are used up (potions, tickets, fragments to awaken units, materials...), shown in the Items tab of My inventory
 - the **inventory**: equipment, materia and vision cards
 - the **Espers**: rarity, level and board
 

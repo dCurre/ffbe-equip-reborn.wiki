@@ -180,8 +180,9 @@ inventory.items[]     = { item_type, item_id, count }
 - `equipment` holds weapons, armour and accessories, **without the enhanced copies** (they go in
   [`exvius_equipment_growth`](#exvius_equipment_growth), and would be counted twice here).
 - Materia are the `items` with type `22`.
-- Consumables are the `items` with type `20` and a `count` above 0. Their ids are not checked. The site shows the
-  ones listed in `consumables` of the [catalogue](#ids) (the fragments to awaken a unit); the others are stored.
+- Consumables are the `items` with type `20` and a `count` above 0. Their ids are not checked. The Items tab of My inventory
+  shows the ones the site knows (about 5100 consumables of the game); the others are stored, and the fragments of the
+  [catalogue](#ids) also awaken the units.
 - Equipment and materia entries with the same id are added up. Send one entry per consumable: of two with the
   same id only the last is kept.
 - What each unit has equipped is not read.
@@ -663,7 +664,7 @@ Up to 9999 entries. **Both values are strings.**
 
 | Field | Type | Meaning |
 |---|---|---|
-| `itemId` | string, 9–10 characters | consumable id (the site shows those of the [catalogue](#ids)) |
+| `itemId` | string, 9–10 characters | consumable id (the Items tab shows the ones the site knows; the fragments of the [catalogue](#ids) also count for the units) |
 | `itemQty` | string, 1–10 characters | quantity |
 
 ```json
